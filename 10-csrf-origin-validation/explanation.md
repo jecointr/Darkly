@@ -14,8 +14,6 @@ n’applique pas.
 ## Comment la faille fonctionne
 1. Se connecter normalement et inspecter le cookie de session :
 
-   ![cookie de session](Resources/csrf_origin1.png)
-
    ```text
    set-cookie: session=eyJhbGciOiJIUzI1NiIs...; Path=/; SameSite=lax
    ```

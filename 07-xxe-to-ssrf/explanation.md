@@ -14,9 +14,6 @@ que `defusedxml` a été « disabled temporarily ».
 1. Un indice dans `/staff/dashboard` pointe vers un endpoint interne,
    `/internal/config`, qui renvoie 403 aux appelants externes.
 
-   ![indice](Resources/xxetossrf1.png)
-   ![internal 403](Resources/xxetossrf5.png)
-
 2. L’agenda accepte du XML. Nous définissons une entité externe pointant vers
    l’endpoint interne et nous l’affichons dans un champ :
 

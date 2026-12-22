@@ -13,11 +13,7 @@ privilège.
 1. En tant qu’étudiant, les privilèges sont minimaux — l’objectif est de
    devenir staff du campus.
 
-   ![rôle étudiant](Resources/ma1.png)
-
 2. Un indice dans `/staff` suggère `PATCH /api/profile`.
-
-   ![indice staff](Resources/ma2.png)
 
 3. Avec Burp Repeater, une requête normale est transformée en
    `PATCH /api/profile` avec un corps portant le champ privilégié :
@@ -35,7 +31,6 @@ privilège.
 4. Le serveur renvoie `200 OK`, applique le changement, et la Staff Area se
    débloque avec le flag.
 
-   ![staff area](Resources/ma9.png)
    ![flag](Resources/ma10.png)
 
 `./exploit.sh` reproduit le PATCH avec curl.

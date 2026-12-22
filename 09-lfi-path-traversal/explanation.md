@@ -13,13 +13,8 @@ hors du dossier prévu.
 1. `/project` sert `faq_darkly.pdf` via un paramètre `file` — le sink LFI
    classique.
 
-   ![sink lfi](Resources/lfi1.png)
-
 2. `/etc/passwd` renvoie 403 et une traversée naïve renvoie 404 —
    partiellement durci.
-
-   ![403](Resources/lfi3.png)
-   ![traversée 404](Resources/lfi4.png)
 
 3. Les **en-têtes de réponse** divulguent la cible sensible et l’organisation
    des fichiers :
@@ -28,8 +23,6 @@ hors du dossier prévu.
    x-backup-dest:    localhost:/opt/pocketbase/pb_data
    x-backup-exclude: data/private_notes.txt
    ```
-
-   ![en-têtes de backup](Resources/lfi5.png)
 
 4. En faisant varier la profondeur de traversée (le filtre gérait mal `../` à
    une profondeur précise), on résout `private_notes.txt` et on obtient le

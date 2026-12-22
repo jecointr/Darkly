@@ -13,14 +13,8 @@ l’application.
    `x-pocketbase` pointe vers `http://localhost:8090/_/`. La connexion expose
    chaque utilisateur et chaque collection.
 
-   ![données admin](Resources/pea1.png)
-   ![fiche utilisateur](Resources/pea2.png)
-
 2. Nous pouvons modifier n’importe quel enregistrement — par exemple élever
    notre propre rôle à `god`.
-
-   ![édition du rôle](Resources/pea3.png)
-   ![terminé](Resources/pea4.png)
 
 3. En énumérant les collections, `internal_audit` contient le flag.
 

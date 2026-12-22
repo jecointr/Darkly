@@ -17,23 +17,14 @@ ne prouve rien quant au contrôle de la boîte mail.
    juste là, sur la page des paramètres du profil ». Il nomme à la fois la
    faille et l’endroit où vit son flag.
 
-   ![indice](Resources/forpass1.png)
-
 2. Nous demandons une réinitialisation pour l’e-mail de `benjamin` (public,
    voir faille 01).
 
-   ![demande de reset](Resources/forpass2.png)
-
 3. Décoder le jeton dans l’URL de reset montre qu’il est égal à
-   `md5(email_de_benjamin)` :
-
-   ![jeton = md5](Resources/forpass3.png)
-   ![correspondance md5](Resources/forpass4.png)
+   `md5(email_de_benjamin)`.
 
 4. Nous définissons un nouveau mot de passe avec le jeton forgé et nous nous
    connectons en tant que `benjamin`.
-
-   ![nouveau mot de passe](Resources/forpass5.png)
 
 5. Exactement comme il l’avait décrit, `/profile/me/settings` a une case
    littéralement intitulée « Account recovery code » — c’est le flag.

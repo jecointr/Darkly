@@ -12,8 +12,6 @@ sensible au lieu de le protéger par authentification et autorisation.
    faite pour un attaquant. La plupart renvoient 403 ou des redirections, mais
    l’un d’eux est simplement public.
 
-   ![endpoints robots](Resources/api1.png)
-
 2. `/api/grades` renvoie des données à un invité non authentifié, y compris
    le flag.
 

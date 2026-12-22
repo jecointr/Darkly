@@ -14,9 +14,6 @@ code ».
    faille 04), la page de profil expose un **upload d’avatar** — c’est-à-dire
    un chemin d’écriture vers le système de fichiers du serveur.
 
-   ![édition du profil](Resources/ato9.png)
-   ![uploader](Resources/ato10.png)
-
 2. Il n’y a aucun contrôle MIME/extension/contenu, donc un fichier PHP est
    accepté :
 

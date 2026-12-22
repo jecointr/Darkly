@@ -14,13 +14,9 @@ la demande*, sans vérifier que le demandeur est autorisé pour cet objet préci
 1. En tant qu’**invité** (sans connexion), le forum contient un post
    « scheduled maintenance » avec un lien **View profile**.
 
-   ![lien du forum](Resources/idor1.png)
-
 2. Le suivre charge le profil d’un autre utilisateur — des données internes
    exposées à un visiteur non authentifié. Le profil est adressé par un id
    opaque, donc n’importe quel id peut être substitué.
-
-   ![profil de la victime](Resources/idor2.png)
 
 3. Le profil porte même une note privée légendée *« Only visible to wil »* —
    visible pour nous — et le flag.

