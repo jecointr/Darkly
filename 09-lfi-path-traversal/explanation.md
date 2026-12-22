@@ -13,8 +13,7 @@ hors du dossier prévu.
 1. `/project` sert `faq_darkly.pdf` via un paramètre `file` — le sink LFI
    classique.
 
-2. `/etc/passwd` renvoie 403 et une traversée naïve renvoie 404 —
-   partiellement durci.
+2. `/etc/passwd` renvoie 403 — certains chemins absolus sont bloqués.
 
 3. Les **en-têtes de réponse** divulguent la cible sensible et l’organisation
    des fichiers :
@@ -24,13 +23,16 @@ hors du dossier prévu.
    x-backup-exclude: data/private_notes.txt
    ```
 
-4. En faisant varier la profondeur de traversée (le filtre gérait mal `../` à
-   une profondeur précise), on résout `private_notes.txt` et on obtient le
-   flag.
+4. Avec une session étudiant, `file=../private_notes.txt` sort du dossier
+   prévu, résout `private_notes.txt` et renvoie le flag :
+
+   ```text
+   GET /projects/download?file=../private_notes.txt
+   ```
 
    ![succès](Resources/lfi8.png)
 
-`./exploit.sh` lit les en-têtes, puis balaie les profondeurs de traversée.
+`./exploit.sh` lit les en-têtes, puis demande ce fichier via la traversée.
 
 ## Conséquences
 Divulgation de fichiers arbitraires côté serveur (notes privées, config,
