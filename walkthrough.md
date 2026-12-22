@@ -126,9 +126,15 @@ Flag: FLAG{r3s3t_t0k3n_w4s_just_md5_lol}
 
 > ### [Read the full breach write-up — exploit, impact & remediation →](05-hidden-api-endpoint/explanation.md)
 
-The disallowed paths from `robots.txt` are requested one by one. Several
-answer with 403, a redirect, or 404. `/api/grades` answers with data,
-including the flag, without authentication:
+`robots.txt` lists several disallowed paths, including `/api/grades`:
+
+<p align="center">
+  <img src="05-hidden-api-endpoint/Resources/robots.png" alt="App Screenshot" width="600">
+</p>
+
+Those paths are requested one by one. Several answer with 403, a redirect,
+or 404. `/api/grades` answers with data, including the flag, without
+authentication:
 
 <p align="center">
   <img src="05-hidden-api-endpoint/Resources/api2.png" alt="App Screenshot" width="700">
