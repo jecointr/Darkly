@@ -10,15 +10,7 @@ The target is served at `http://localhost:4942`. Without credentials, the
 session is a guest. The landing page already shows sign-in, the forum, and
 the agenda.
 
-<p align="center">
-  <img src="images/general/interaction.png" alt="App Screenshot" width="800">
-</p>
-
 `robots.txt` names several endpoints that the site asks crawlers not to visit.
-
-<p align="center">
-  <img src="images/general/recon1.png" alt="App Screenshot" width="800">
-</p>
 
 The forum is readable as a guest and already contains student and staff posts.
 
