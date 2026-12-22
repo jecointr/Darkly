@@ -26,12 +26,10 @@ n’applique pas.
    Test de `GET /profile/me/settings?first_name=x&...` — impasse : en GET, la
    route ne fait qu’*afficher* la page, elle n’applique jamais la mise à jour.
 
-3. Retour à la base : le serveur vérifie-t-il seulement qui demande ? Envoi
-   du vrai `POST /profile/me/settings` dans Burp Repeater, avec un en-tête
+3. Retour à la base : le serveur vérifie-t-il seulement qui demande ? Une
+   session valide envoie le vrai `POST /profile/me/settings` avec un en-tête
    `Origin` complètement faux pointant vers un domaine que nous ne
    possédons pas :
-
-   ![requête/réponse Origin forgé](Resources/csrf_origin2.png)
 
    ```text
    POST /profile/me/settings HTTP/1.1
@@ -40,6 +38,8 @@ n’applique pas.
 
    first_name=CSRF_ORIGIN_TEST&last_name=Doe&campus=Wilcity
    ```
+
+   ![requête/réponse Origin forgé](Resources/csrf_origin2.png)
 
    Cela a simplement fonctionné — `302`, et le flag est revenu dans la
    redirection :
