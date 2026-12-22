@@ -247,8 +247,18 @@ Flag: FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}
 > ### [Read the full breach write-up — exploit, impact & remediation →](09-lfi-path-traversal/explanation.md)
 
 The `/project` page source refers to `/projects/download` and
-`faq_darkly.pdf`. Requesting `/etc/passwd` returns 403. The `/backup`
-response headers reveal the backup layout:
+`faq_darkly.pdf`. Requesting `/etc/passwd` returns 403. `/backup` also
+returns 403, but the response headers still reveal the backup layout:
+
+```bash
+curl -i -H "Referer: http://localhost:4942/projects" \
+  -H "Cookie: session=<student session>" \
+  "http://localhost:4942/backup"
+```
+
+<p align="center">
+  <img src="09-lfi-path-traversal/Resources/lfi_backup.png" alt="App Screenshot" width="900">
+</p>
 
 ```text
 x-backup-schedule: daily@03:00

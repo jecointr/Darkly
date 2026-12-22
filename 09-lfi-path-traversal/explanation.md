@@ -15,13 +15,15 @@ hors du dossier prévu.
 
 2. `/etc/passwd` renvoie 403 — certains chemins absolus sont bloqués.
 
-3. Les **en-têtes de réponse** divulguent la cible sensible et l’organisation
-   des fichiers :
+3. `/backup` renvoie 403, mais les **en-têtes de réponse** divulguent la
+   cible sensible et l’organisation des fichiers :
 
    ```text
    x-backup-dest:    localhost:/opt/pocketbase/pb_data
    x-backup-exclude: data/private_notes.txt
    ```
+
+   ![en-têtes backup](Resources/lfi_backup.png)
 
 4. Avec une session étudiant, `file=../private_notes.txt` sort du dossier
    prévu, résout `private_notes.txt` et renvoie le flag :
