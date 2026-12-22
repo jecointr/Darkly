@@ -153,15 +153,22 @@ Flag: FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}
 A student account cannot reach staff features. The next privilege level is
 campus staff. `/staff` points to `PATCH /api/profile`.
 
-In Burp Repeater, the path is changed to `/api/profile`, the method is changed
-to `PATCH`, and the body sets the role:
+A student session then sends a `PATCH` to `/api/profile` with the role field:
+
+```bash
+curl -i -X PATCH http://localhost:4942/api/profile \
+  -H "Content-Type: application/json" \
+  -b "session=<student session>" \
+  -d '{"role":"cadet"}'
+```
+
+The response is 200 OK, and the profile now shows `"role":"cadet"`:
 
 <p align="center">
-  <img src="06-mass-assignment/Resources/ma7.png" alt="App Screenshot" width="800">
+  <img src="06-mass-assignment/Resources/ma7.png" alt="App Screenshot" width="900">
 </p>
 
-The response is 200 OK. The session now has campus staff rights. The staff
-dashboard holds the flag:
+The session now has campus staff rights. The staff dashboard holds the flag:
 
 <p align="center">
   <img src="06-mass-assignment/Resources/ma10.png" alt="App Screenshot" width="800">

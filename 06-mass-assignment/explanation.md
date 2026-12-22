@@ -15,8 +15,8 @@ privilège.
 
 2. Un indice dans `/staff` suggère `PATCH /api/profile`.
 
-3. Avec Burp Repeater, une requête normale est transformée en
-   `PATCH /api/profile` avec un corps portant le champ privilégié :
+3. Une session étudiant envoie un `PATCH /api/profile` avec un corps
+   portant le champ privilégié :
 
    ```http
    PATCH /api/profile HTTP/1.1
