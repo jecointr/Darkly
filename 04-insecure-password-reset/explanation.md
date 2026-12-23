@@ -31,7 +31,8 @@ ne prouve rien quant au contrôle de la boîte mail.
 
    ![flag](Resources/forpass7.png)
 
-`./exploit.sh` calcule le jeton avec `md5sum` et pilote la réinitialisation.
+`./exploit.sh` calcule le jeton avec `md5sum`, confirme le reset, puis lit le
+flag sur `/profile/me/settings`.
 
 ## Conséquences
 Prise de contrôle complète du compte de **n’importe quel** utilisateur dont
