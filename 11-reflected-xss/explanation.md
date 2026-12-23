@@ -2,7 +2,7 @@
 
 **OWASP :** A03:2021 – Injection (XSS)
 
-## De quoi il s’agit
+## Principe
 Une entrée utilisateur renvoyée telle quelle dans la réponse HTML sans
 encodage de sortie, ce qui exécute un script dans la session de la victime
 lorsqu’elle ouvre un lien forgé.
@@ -11,7 +11,7 @@ lorsqu’elle ouvre un lien forgé.
 Le formulaire `/newsletter` fait un POST puis une redirection 302 vers
 `/newsletter?email=<saisie>&msg=subscribed`. La bannière « subscribed with: »
 rend `email` **sans échappement** (l’attribut `<input value>` est échappé, le
-`<div>` de la bannière ne l’est pas, les développeurs en discutent même dans
+`<div>` de la bannière ne l’est pas. Les développeurs en discutent même dans
 un commentaire HTML).
 
 ```text
@@ -24,7 +24,7 @@ Le script s’exécute et affiche le cookie de session (non-`HttpOnly`, faille 1
 JS arbitraire dans la session d’une victime ; un lien forgé envoyé à un
 utilisateur plus privilégié vole son jeton de session.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - **Encodage de sortie** adapté au contexte pour la bannière (échapper
   exactement comme l’attribut `value`) ; ne jamais construire du HTML à
   partir de paramètres de requête bruts.

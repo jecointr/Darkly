@@ -2,7 +2,7 @@
 
 **OWASP :** A01:2021 – Broken Access Control (redirection non validée)
 
-## De quoi il s’agit
+## Principe
 Un endpoint de redirection qui envoie les utilisateurs vers une URL prise
 dans un paramètre de requête, sans la valider contre une liste
 d’autorisation.
@@ -20,7 +20,7 @@ curl -s -D - "http://localhost:4942/redirect?next=https://evil.example.com"
 Hameçonnage / collecte d’identifiants sous un domaine de confiance ; peut
 fuiter des jetons lorsqu’il est chaîné avec des flux de type OAuth.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Liste d’autorisation limitée aux **chemins internes uniquement** ; rejeter
   les URL absolues, avec schéma, et `//`.
 - Si des liens externes sont requis, afficher une page intermédiaire et

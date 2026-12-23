@@ -3,7 +3,7 @@
 **OWASP :** A05:2021 – Security Misconfiguration
 **Flag :** `FLAG{unr3str1ct3d_upl0ad_g0_brrr}`
 
-## De quoi il s’agit
+## Principe
 Un endpoint d’upload d’avatar qui accepte un fichier sans vérifier qu’il
 s’agit bien d’une **image**. Un fichier texte, ou tout autre fichier qui
 n’est pas une photo, est stocké et servi depuis le site.
@@ -35,7 +35,7 @@ N’importe quel étudiant connecté peut faire stocker un fichier arbitraire à
 la place de son avatar. Le serveur ne limite pas l’upload aux images, et le
 fichier reste accessible ensuite.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Valider les uploads contre une **liste d’autorisation** d’extensions *et*
   vérifier le vrai type de contenu (magic bytes), pas le `Content-Type` fourni
   par le client.

@@ -2,8 +2,8 @@
 
 **OWASP :** A09:2021 – Security Logging & Monitoring Failures
 
-## De quoi il s’agit
-Aucune journalisation, alerte ou anti-automatisation significative, les
+## Principe
+Aucune journalisation, alerte ou anti-automatisation significative. Les
 attaques tournent indéfiniment sans être détectées.
 
 ## Comment la faille fonctionne
@@ -11,15 +11,15 @@ attaques tournent indéfiniment sans être détectées.
 # 6 connexions erronées -> 302,302,302,302,302,302  (pas de lockout/captcha/throttle)
 # télémétrie : accepte n'importe quoi ; le journal de déploiement admet "it's just a console.log"
 ```
-Tout l’audit, guessing d’identifiants, forge de session, XSS contre le bot,
-dumps complets de la base, a tourné sans limitation et (de façon observable)
-sans alerte.
+Pendant l’audit, les essais d’identifiants, la forge de session, le XSS contre
+le bot et les dumps de la base ont tourné sans limitation et sans alerte
+visible.
 
 ## Conséquences
 Le brute force, l’énumération et l’injection peuvent tourner indéfiniment
 sans qu’aucune trace forensique ne soit exploitée.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Vraie journalisation côté serveur des événements de sécurité + alerting /
   détection d’anomalies.
 - **Limitation de débit** sur le login + lockout/captcha ; contrôle d’accès

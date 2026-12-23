@@ -2,7 +2,7 @@
 
 **OWASP :** A05:2021 – Security Misconfiguration
 
-## De quoi il s’agit
+## Principe
 Plusieurs échecs de durcissement qui affaiblissent chacun la plateforme et
 raccourcissent d’autres failles.
 
@@ -25,8 +25,8 @@ curl -s -D - -o /dev/null http://localhost:4942/backup
   # pas de HttpOnly, pas de Secure
   ```
 
-  `document.cookie` renvoie donc le JWT (prouvé dans la faille 11),
-  n’importe quel XSS vole la session.
+  `document.cookie` renvoie donc le JWT (prouvé dans la faille 11).
+  N’importe quel XSS vole la session.
 - **UI admin PocketBase joignable** sur `:8090/_/` (+ identifiants fuités →
   faille 10).
 
@@ -35,7 +35,7 @@ Fuite d’information qui raccourcit presque toutes les autres failles ; le
 passage XSS → prise de contrôle de compte est rendu trivial par le flag de
 cookie manquant.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Retirer `X-Powered-By` et les en-têtes `X-*` custom en production.
 - Définir les cookies `HttpOnly`, `Secure`, `SameSite=Strict`.
 - Ne jamais exposer la console admin à des réseaux non fiables ; retirer les

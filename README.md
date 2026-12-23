@@ -3,11 +3,11 @@
 Audit offensif de la plateforme **Darkly** (réseau 42, sujet v6.0).
 La cible est l’application web sur `http://localhost:4942` (avec un backend
 PocketBase sur `http://localhost:8090`). Tout ici a été réalisé uniquement
-contre la cible web autorisée, **l’appliance / la VM / l’OS n’ont jamais été
+contre la cible web autorisée. **L’appliance, la VM et l’OS n’ont jamais été
 touchés**, conformément au périmètre du sujet.
 
 > **Walkthrough combiné :** [`walkthrough.md`](walkthrough.md), l’audit
-> illustré complet (recon → chaque flag → faiblesses bonus).
+> illustré complet (recon, chaque flag, faiblesses bonus).
 
 Le sujet indique que la plateforme contient **19 vulnérabilités cachant 10 flags**,
 réparties en deux parties : la **partie obligatoire** demande 6 flags (4 obtenus
@@ -16,9 +16,9 @@ administrateur, plus 2 au choix) sur 10 vulnérabilités expliquées, et la
 **partie bonus**, évaluée seulement si la partie obligatoire est parfaite,
 demande 4 flags supplémentaires (10 au total) sur 5 vulnérabilités de plus,
 dont au moins une ne donne aucun flag. Ce dépôt couvre les deux : les 10 flags
-sont récupérés dans les failles 01–10, et le bonus est presque doublé avec
-neuf faiblesses supplémentaires (11–19) expliquées sans flag, soit
-19 vulnérabilités distinctes, exactement le total annoncé par le sujet pour
+sont récupérés dans les failles 01 à 10, et le bonus ajoute
+neuf faiblesses supplémentaires (11 à 19) expliquées sans flag, soit
+19 vulnérabilités distinctes, le total annoncé par le sujet pour
 la plateforme.
 
 ## Organisation du dépôt
@@ -26,10 +26,10 @@ la plateforme.
 Chaque vulnérabilité vit dans **son propre dossier** (comme le suggère le sujet),
 contenant :
 
-- `exploit.sh`, un script qui reproduit l’exploitation (écrit par moi ; **aucun** outil clé en main du type sqlmap)
-- `explanation.md`, le fonctionnement, l’**impact**, et **comment cela aurait pu être évité** (remédiation)
-- `flag`, le jeton récupéré, lorsque la faille en donne un
-- `Resources/`, captures d’écran / preuves
+- `exploit.sh` : un script qui reproduit l’exploitation (écrit par moi ; **aucun** outil clé en main du type sqlmap)
+- `explanation.md` : le fonctionnement, l’**impact**, et la remédiation
+- `flag` : le jeton récupéré, lorsque la faille en donne un
+- `Resources/` : captures d’écran / preuves
 
 ## Flags récupérés (10)
 
@@ -60,7 +60,7 @@ contenant :
 | 18 | [Composants vulnérables et obsolètes](18-outdated-components/) | A06 |
 | 19 | [Défauts de journalisation et de supervision](19-logging-monitoring-failures/) | A09 |
 
-**Total : 10 flags récupérés (6 obligatoires + 4 bonus), 19 vulnérabilités expliquées (10 obligatoires + 9 bonus), exactement le total annoncé par le sujet pour la plateforme.**
+**Total : 10 flags récupérés (6 obligatoires + 4 bonus), 19 vulnérabilités expliquées (10 obligatoires + 9 bonus), le total annoncé par le sujet pour la plateforme.**
 
 ## Lancer un exploit
 

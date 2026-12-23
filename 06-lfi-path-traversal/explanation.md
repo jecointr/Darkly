@@ -3,17 +3,17 @@
 **OWASP :** A01 – Broken Access Control / A05 – Security Misconfiguration
 **Flag :** `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}`
 
-## De quoi il s’agit
+## Principe
 Un paramètre de service de fichiers qui résout l’entrée de l’attaquant en un
 chemin du système de fichiers sans le canonicaliser ni le confiner à un
 répertoire de base sûr, ce qui permet une traversée `../` vers des fichiers
 hors du dossier prévu.
 
 ## Comment la faille fonctionne
-1. `/project` sert `faq_darkly.pdf` via un paramètre `file`, le sink LFI
-   classique.
+1. `/project` sert `faq_darkly.pdf` via un paramètre `file`. C’est le point
+   d’entrée de la LFI.
 
-2. `/etc/passwd` renvoie 403, certains chemins absolus sont bloqués.
+2. `/etc/passwd` renvoie 403. Certains chemins absolus sont bloqués.
 
 3. `/backup` renvoie 403, mais les **en-têtes de réponse** divulguent la
    cible sensible et l’organisation des fichiers :
@@ -40,7 +40,7 @@ hors du dossier prévu.
 Divulgation de fichiers arbitraires côté serveur (notes privées, config,
 secrets) hors du répertoire de documents prévu.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - **Canonicaliser** le chemin résolu et vérifier qu’il reste dans un
   répertoire de base explicite ; rejeter tout ce qui en sort (ne pas
   blocklister `../`).

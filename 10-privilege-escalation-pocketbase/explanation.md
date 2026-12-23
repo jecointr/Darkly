@@ -3,7 +3,7 @@
 **OWASP :** A01 – Broken Access Control / A05 – Security Misconfiguration
 **Flag :** `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}`
 
-## De quoi il s’agit
+## Principe
 Identifiants admin fuités et statiques + console d’admin backend joignable =
 contrôle total de la base, qui contourne tout le modèle de rôles de
 l’application.
@@ -23,11 +23,11 @@ l’application.
 `./exploit.sh` s’authentifie auprès de l’API admin et lit la collection.
 
 ## Conséquences
-Compromission complète de la base, lire/modifier chaque utilisateur, rôle et
-enregistrement. C’est le sommet de l’échelle de privilèges (administrateur de
+Compromission complète de la base : lire ou modifier chaque utilisateur, rôle
+et enregistrement. C’est le plus haut niveau de privilège (administrateur de
 l’application).
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Ne jamais exposer la console d’admin backend à des réseaux non fiables ; la
   lier à localhost + VPN/bastion uniquement.
 - Utiliser des identifiants admin **forts et uniques**, issus d’un gestionnaire

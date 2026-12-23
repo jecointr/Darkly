@@ -1,4 +1,4 @@
-# Darkly: Walkthrough
+# Darkly Walkthrough
 
 This document follows the audit from the first unauthenticated visit through
 the recovered flags and the additional weaknesses found afterwards.
@@ -227,7 +227,7 @@ set. The browser did not send the `session` cookie on that cross-site POST,
 and the request was redirected to `/login`. The simple hosted-form attack
 therefore fails on a current browser.
 
-The finding still holds for any request that arrives with the cookie and a
+The issue still holds for any request that arrives with the cookie and a
 forged origin: a same-site subdomain under attacker control, an older or
 non-compliant browser or webview, a proxy or extension that replays a captured
 request, or a direct HTTP client. The application never checks `Origin`.
@@ -509,7 +509,7 @@ Login attempts are not throttled, and the telemetry route keeps nothing
 useful:
 
 ```bash
-# 6 wrong logins in a row: no lockout, no captcha, no throttling
+# 6 wrong logins in a row, no lockout, no captcha, no throttling
 for i in 1 2 3 4 5 6; do
   curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4942/login \
        -X POST --data-urlencode identity=jdoe --data-urlencode password=wrong$i

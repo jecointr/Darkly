@@ -2,10 +2,10 @@
 
 **OWASP :** A02:2021 – Cryptographic Failures / A07 – Auth Failures
 
-## De quoi il s’agit
+## Principe
 Chaque utilisateur porte un `pw_hint` qui est le **MD5 non salé du mot de
-passe**, lisible via l’exposition IDOR/PocketBase, un oracle de mot de passe
-cassable hors ligne.
+passe**, lisible via l’exposition IDOR/PocketBase. On peut le casser hors
+ligne.
 
 ## Comment la faille fonctionne
 ```python
@@ -21,7 +21,7 @@ correspond au mot de passe.
 Prise de contrôle du compte de tout utilisateur au mot de passe faible ; un
 MD5 non salé n’offre aucune protection contre les wordlists / rainbow tables.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - **Ne jamais** stocker un indice dérivé du mot de passe.
 - Hasher les mots de passe avec **bcrypt/argon2** (salé, lent) ; imposer une
   robustesse minimale.

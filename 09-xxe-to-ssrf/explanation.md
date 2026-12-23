@@ -3,12 +3,12 @@
 **OWASP :** A05:2021 – Security Misconfiguration / A10 – SSRF
 **Flag :** `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}`
 
-## De quoi il s’agit
-Un parseur XML avec la **résolution d’entités externes activée** est une
-primitive de Server-Side Request Forgery : on peut lui faire récupérer des URL
-depuis la position réseau du *serveur*, y compris des services `localhost`
-qu’un attaquant externe ne peut pas atteindre. Le journal de déploiement admet
-que `defusedxml` a été « disabled temporarily ».
+## Principe
+Un parseur XML avec la **résolution d’entités externes activée** peut servir
+de SSRF : on peut lui faire récupérer des URL depuis la position réseau du
+*serveur*, y compris des services `localhost` qu’un attaquant externe ne peut
+pas atteindre. Le journal de déploiement dit que `defusedxml` a été
+« disabled temporarily ».
 
 ## Comment la faille fonctionne
 1. Un indice dans `/staff/dashboard` pointe vers un endpoint interne,
@@ -35,12 +35,11 @@ que `defusedxml` a été « disabled temporarily ».
 `./exploit.sh` uploade le XML forgé.
 
 ## Conséquences
-La requête la plus précieuse de l’audit, elle fuite le **secret de signature
-JWT** (exploité dans la faille 13) *et* les **identifiants admin PocketBase**
-(exploités dans la faille 10), ce qui fait s’effondrer la frontière de
-confiance externe/interne.
+Cette requête fuite le **secret de signature JWT** (exploité dans la faille
+13) *et* les **identifiants admin PocketBase** (exploités dans la faille 10).
+La séparation entre l’extérieur et l’interne ne tient plus.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - **Réactiver `defusedxml`** (ou désactiver entièrement le traitement
   DTD/entités) dans le parseur XML.
 - Filtrer en sortie le HTTP côté serveur pour que les processus de l’app ne

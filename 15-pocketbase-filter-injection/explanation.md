@@ -2,7 +2,7 @@
 
 **OWASP :** A03:2021 – Injection
 
-## De quoi il s’agit
+## Principe
 Une entrée utilisateur concaténée dans une **chaîne de filtre** PocketBase
 sans sanitisation, ce qui permet à un attaquant d’injecter de la syntaxe de
 filtre (une injection de type NoSQL).
@@ -16,14 +16,14 @@ curl -s -b "session=<session valide>" --get "http://localhost:4942/api/grades" \
 curl -s --get "http://localhost:4942/forum" \
      --data-urlencode 'search=zzz" || "1"="1'
 ```
-`/api/docs-internal` documente même le sink.
+`/api/docs-internal` documente même ce point d’injection.
 
 ## Conséquences
 Contournement d’autorisation sur le filtrage des enregistrements ; énumérer
 les enregistrements d’autres utilisateurs et, via la traversée de relations
 dans le filtre, atteindre des champs qui devraient être masqués.
 
-## Comment cela aurait pu être évité (remédiation)
+## Remédiation
 - Utiliser des filtres PocketBase **paramétrés** :
   `filter="student={:id}", {"id":...}`.
 - Ne jamais concaténer une entrée utilisateur dans une chaîne de filtre ;
