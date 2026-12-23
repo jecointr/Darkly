@@ -97,7 +97,7 @@ login, the same endpoint answers with data. Logged in as `jdoe`, the Darkly
 grade includes the flag:
 
 <p align="center">
-  <img src="04-hidden-api-endpoint/Resources/api2.png" alt="App Screenshot" width="700">
+  <img src="04-hidden-api-endpoint/Resources/api2.png" alt="App Screenshot" width="900">
 </p>
 
 ```text
