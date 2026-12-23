@@ -10,9 +10,11 @@ va l’**exécuter**. Cela transforme « stocker ce fichier » en « exécuter m
 code ».
 
 ## Comment la faille fonctionne
-1. Une fois connecté en tant qu’étudiant (prise de contrôle de compte —
-   faille 04), la page de profil expose un **upload d’avatar** — c’est-à-dire
-   un chemin d’écriture vers le système de fichiers du serveur.
+1. On se connecte en `jdoe` avec la même technique de reset que la faille 04 :
+   le jeton est `md5(email)`, et l’e-mail est déjà public depuis la faille 01.
+   Une fois cette session `jdoe` ouverte, la page de profil expose un
+   **upload d’avatar** — c’est-à-dire un chemin d’écriture vers le système de
+   fichiers du serveur.
 
 2. Il n’y a aucun contrôle MIME/extension/contenu, donc un fichier PHP est
    accepté :
