@@ -1,4 +1,4 @@
-# Darkly — Walk-through
+# Darkly — Walkthrough
 
 This document follows the audit from the first unauthenticated visit through
 the recovered flags and the additional weaknesses found afterwards.
