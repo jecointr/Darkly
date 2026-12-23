@@ -60,17 +60,20 @@ already made that student’s email public. The reset form accepts the email
 and then lets the password be replaced, with no check that the requester
 owns the mailbox.
 
-Once that student session is open, `/profile` offers an avatar upload. The
-server accepts the file without checking MIME type, extension, or contents.
-A PHP file is enough:
+Once that student session is open, `/profile/me/settings` offers an avatar
+upload. The server accepts the file without checking that it is an image.
+A text file is enough:
 
 ```text
-cat << 'EOF' > payload.php
-<?php echo system('id'); ?>
-EOF
+echo 'not an image' > note.txt
 ```
 
-After upload, the file is executed and the flag appears:
+A real PNG is stored and no flag appears. The text file is also accepted,
+and the redirect carries the flag:
+
+```text
+location: /profile/me/settings?upload_flag=FLAG{unr3str1ct3d_upl0ad_g0_brrr}
+```
 
 <p align="center">
   <img src="03-unrestricted-file-upload/Resources/ato11.png" alt="App Screenshot" width="700">
@@ -79,9 +82,6 @@ After upload, the file is executed and the flag appears:
 ```text
 Flag: FLAG{unr3str1ct3d_upl0ad_g0_brrr}
 ```
-
-The payload only calls `id`. It demonstrates execution; it is not a reverse
-shell.
 
 ## Breach 04 -- hidden api endpoint
 
