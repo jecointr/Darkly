@@ -15,8 +15,18 @@ curl -s -D - -o /dev/null http://localhost:4942/
 curl -s -D - -o /dev/null http://localhost:4942/backup
 # x-backup-exclude: data/private_notes.txt   <- la cible LFI exacte (faille 06)
 ```
-- **Le cookie de session n’est pas `HttpOnly`** → `document.cookie` renvoie
-  le JWT (prouvé dans la faille 11) — n’importe quel XSS vole la session.
+- **Le cookie de session n’est pas `HttpOnly`**. Il n’apparaît qu’après
+  connexion :
+
+  ```bash
+  curl -s -D - -o /dev/null -X POST http://localhost:4942/login \
+       --data-urlencode identity=jdoe --data-urlencode password=abc123
+  # set-cookie: session=...; Path=/; SameSite=lax
+  # pas de HttpOnly, pas de Secure
+  ```
+
+  `document.cookie` renvoie donc le JWT (prouvé dans la faille 11) —
+  n’importe quel XSS vole la session.
 - **UI admin PocketBase joignable** sur `:8090/_/` (+ identifiants fuités →
   faille 10).
 
