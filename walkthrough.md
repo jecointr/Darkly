@@ -512,7 +512,7 @@ useful:
 # 6 wrong logins in a row — no lockout, no captcha, no throttling
 for i in 1 2 3 4 5 6; do
   curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4942/login \
-       -X POST --data-urlencode username=jdoe --data-urlencode password=wrong$i
+       -X POST --data-urlencode identity=jdoe --data-urlencode password=wrong$i
 done      # -> 302, 302, 302, 302, 302, 302
 
 # telemetry accepts anything and stores nothing useful
