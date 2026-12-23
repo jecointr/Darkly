@@ -16,8 +16,6 @@ The forum is readable as a guest and already contains student and staff posts.
 
 ## Breach 01 -- BAC (Broken Access Control)
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](01-broken-access-control-idor/explanation.md)
-
 One forum post, “scheduled maintenance”, includes a **View profile** link.
 Opening it as a guest loads another user’s internal profile and yields the
 first flag:
@@ -34,8 +32,6 @@ The same page shows a private note marked “Only visible to wil”. No login is
 required to receive that object.
 
 ## Breach 02 -- Insecure Password Reset
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](02-insecure-password-reset/explanation.md)
 
 On `/forum`, `benjamin` published a public PSA. The reset link worked without
 an email, the token sat in the URL, and the token is `md5(email)`. The same
@@ -58,8 +54,6 @@ Flag: FLAG{r3s3t_t0k3n_w4s_just_md5_lol}
 ```
 
 ## Breach 03 -- File Upload via Account Takeover (Student account)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](03-unrestricted-file-upload/explanation.md)
 
 The same reset technique from breach 02 is applied to `jdoe`. Breach 01
 already made that student’s email public. The reset form accepts the email
@@ -91,8 +85,6 @@ shell.
 
 ## Breach 04 -- hidden api endpoint
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](04-hidden-api-endpoint/explanation.md)
-
 `robots.txt` lists several disallowed paths, including `/api/grades`:
 
 <p align="center">
@@ -113,8 +105,6 @@ Flag: FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}
 ```
 
 ## Breach 05 -- Stored XSS (Cross Site Scripting)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](05-stored-xss/explanation.md)
 
 The forum can create a post with a title and a body. The page itself warns:
 
@@ -146,8 +136,6 @@ Flag: FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}
 ```
 
 ## Breach 06 -- Local File Inclusion (LFI)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](06-lfi-path-traversal/explanation.md)
 
 The `/project` page source refers to `/projects/download` and
 `faq_darkly.pdf`. Requesting `/etc/passwd` returns 403. `/backup` also
@@ -188,8 +176,6 @@ Flag: FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}
 ```
 
 ## Breach 07 -- CSRF (Cross-Site Request Forgery)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](07-csrf-origin-validation/explanation.md)
 
 The remaining hints mention CSRF, a `SameSite=Lax` cookie, and
 `POST /profile/me/settings`.
@@ -248,8 +234,6 @@ request, or a direct HTTP client. The application never checks `Origin`.
 
 ## Breach 08 -- Mass Assignment
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](08-mass-assignment/explanation.md)
-
 A student account cannot reach staff features. The next privilege level is
 campus staff. `/staff` points to `PATCH /api/profile`.
 
@@ -279,8 +263,6 @@ Flag: FLAG{just_p4tch_y0ur_0wn_r0l3_lol}
 ```
 
 ## Breach 09 -- XXE leading to SSRF
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](09-xxe-to-ssrf/explanation.md)
 
 `/staff/dashboard` hints at server-side request forgery and links to
 PocketBase on `localhost:8090`. A direct request to `/internal/config`
@@ -327,8 +309,6 @@ The same body also contains the PocketBase admin credentials:
 
 ## Breach 10 -- Privilege Escalation via PocketBase
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](10-privilege-escalation-pocketbase/explanation.md)
-
 Those credentials open PocketBase as admin. The console lists every user and
 every collection, and records can be edited, including roles.
 
@@ -347,8 +327,6 @@ Flag: FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}
 # Bonus part — additional vulnerabilities (no flag required)
 
 ## Breach 11 -- Reflected XSS (Newsletter)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](11-reflected-xss/explanation.md)
 
 On `/newsletter`, the `email` parameter is written back, unescaped, into the
 “subscribed with:” banner. Comments in the HTML discuss that missing escape:
@@ -373,8 +351,6 @@ The alert shows the session cookie.
 
 ## Breach 12 -- Open Redirect
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](12-open-redirect/explanation.md)
-
 The footer links for “42.tech” and “Intra” pass through a redirector that
 follows a URL supplied by the client:
 
@@ -388,8 +364,6 @@ Any external host in `next` is accepted, including protocol-relative
 `//evil.com`. No other parameter is used for the redirect.
 
 ## Breach 13 -- Weak & leaked JWT signing secret → session forgery
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](13-jwt-weak-secret-forgery/explanation.md)
 
 Session cookies are HS256 JWTs signed with `42network`. That secret is easy
 to guess, and it is leaked twice: as base64 in Wil’s maintenance forum post
@@ -420,8 +394,6 @@ inside the token is ignored. Forging a correctly signed token for a chosen
 
 ## Breach 14 -- Weak passwords + exposed MD5 password hints (Cryptographic / Auth failure)
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](14-weak-passwords-md5-hints/explanation.md)
-
 Each user record includes `pw_hint`, which is the unsalted MD5 of the
 password. That field is readable through the IDOR and PocketBase exposures.
 A dictionary check against `rockyou.txt` recovers the passwords:
@@ -445,8 +417,6 @@ password.
 
 ## Breach 15 -- PocketBase filter injection (NoSQL-style injection)
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](15-pocketbase-filter-injection/explanation.md)
-
 `/api/grades?student=<id>` concatenates the parameter into a PocketBase
 filter. Filter syntax can be injected. The forum `search` parameter has the
 same problem.
@@ -469,8 +439,6 @@ curl -s --get "http://localhost:4942/forum" --data-urlencode 'search=zzz" || "1"
 
 ## Breach 16 -- Sensitive data / schema disclosure & BOLA
 
-> ### [Read the full breach write-up — exploit, impact & remediation →](16-sensitive-data-disclosure-bola/explanation.md)
-
 Several routes return information that should remain internal. A guest is
 redirected to `/login`. Any logged-in account is enough:
 
@@ -490,8 +458,6 @@ curl -s -H "Cookie: session=<any valid session>" \
 injection point. `/api/users/{id}` returns private fields for any identifier.
 
 ## Breach 17 -- Security misconfiguration (verbose headers, non-HttpOnly cookie, exposed admin console)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](17-security-misconfiguration/explanation.md)
 
 The platform leaves several hardening gaps in place:
 
@@ -514,8 +480,6 @@ Other observations:
 - Framework and version banners identify the stack.
 
 ## Breach 18 -- Vulnerable & Outdated Components (OWASP A06)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](18-outdated-components/explanation.md)
 
 Response headers publish exact versions. A deploy log also records that a
 security library was turned off:
@@ -540,8 +504,6 @@ are outdated releases with published advisories.
 - No flag.
 
 ## Breach 19 -- Security Logging & Monitoring Failures (OWASP A09)
-
-> ### [Read the full breach write-up — exploit, impact & remediation →](19-logging-monitoring-failures/explanation.md)
 
 Login attempts are not throttled, and the telemetry route keeps nothing
 useful:
