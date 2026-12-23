@@ -471,11 +471,13 @@ curl -s --get "http://localhost:4942/forum" --data-urlencode 'search=zzz" || "1"
 
 > ### [Read the full breach write-up — exploit, impact & remediation →](16-sensitive-data-disclosure-bola/explanation.md)
 
-Several routes return information that should remain internal:
+Several routes return information that should remain internal. A guest is
+redirected to `/login`. Any logged-in account is enough:
 
 ```bash
 # 1) Internal API schema: writable fields, role enum, and the injection hint
-curl -s "http://localhost:4942/api/docs-internal"
+curl -s -H "Cookie: session=<any valid session>" \
+     "http://localhost:4942/api/docs-internal"
 
 # 2) BOLA: the single-user endpoint returns private fields for ANY id
 curl -s -H "Cookie: session=<any valid session>" \
