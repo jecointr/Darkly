@@ -33,7 +33,7 @@ privilège.
 
    ![flag](Resources/ma10.png)
 
-`./exploit.sh` reproduit le PATCH avec curl.
+`./exploit.sh` envoie le PATCH, puis lit le flag sur `/staff/dashboard`.
 
 ## Conséquences
 Élévation de privilèges verticale en une seule requête — aucune interaction
