@@ -35,7 +35,7 @@ contenant :
 
 | # | Faille | Flag |
 |---|--------|------|
-| 01 | [Contrôle d’accès défaillant / IDOR](01-broken-access-control-idor/) | `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}` |
+| 01 | [IDOR](01-broken-access-control-idor/) | `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}` |
 | 02 | [Réinitialisation de mot de passe non sécurisée (jeton md5)](02-insecure-password-reset/) | `FLAG{r3s3t_t0k3n_w4s_just_md5_lol}` |
 | 03 | [Upload de fichier non restreint](03-unrestricted-file-upload/) | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
 | 04 | [Endpoint API caché](04-hidden-api-endpoint/) | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |

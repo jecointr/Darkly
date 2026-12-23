@@ -1,4 +1,4 @@
-# Faille 01 — Contrôle d’accès défaillant (IDOR)
+# Faille 01 — IDOR
 
 **OWASP :** A01:2021 – Broken Access Control
 **Flag :** `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}`

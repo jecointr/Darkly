@@ -14,7 +14,7 @@ the agenda.
 
 The forum is readable as a guest and already contains student and staff posts.
 
-## Breach 01 -- BAC (Broken Access Control)
+## Breach 01 -- IDOR
 
 One forum post, “scheduled maintenance”, includes a **View profile** link.
 Opening it as a guest loads another user’s internal profile and yields the
@@ -53,7 +53,7 @@ That value is the flag:
 Flag: FLAG{r3s3t_t0k3n_w4s_just_md5_lol}
 ```
 
-## Breach 03 -- File Upload via Account Takeover (Student account)
+## Breach 03 -- Unrestricted File Upload
 
 The same reset technique from breach 02 is applied to `jdoe`. Breach 01
 already made that student’s email public. The reset form accepts the email
@@ -539,9 +539,9 @@ can be read.
 
 | # | Vulnerability | Flag |
 |---|---|---|
-| [1](#breach-01----bac-broken-access-control) | Broken Access Control / IDOR | `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}` |
+| [1](#breach-01----idor) | IDOR | `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}` |
 | [2](#breach-02----insecure-password-reset) | Insecure Password Reset (md5 token) | `FLAG{r3s3t_t0k3n_w4s_just_md5_lol}` |
-| [3](#breach-03----file-upload-via-account-takeover-student-account) | Unrestricted File Upload | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
+| [3](#breach-03----unrestricted-file-upload) | Unrestricted File Upload | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
 | [4](#breach-04----hidden-api-endpoint) | Hidden API (`/api/grades`) | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |
 | [5](#breach-05----stored-xss-cross-site-scripting) | Stored XSS (moderation bot) | `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}` |
 | [6](#breach-06----local-file-inclusion-lfi) | LFI / Path Traversal | `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}` |
