@@ -1,4 +1,4 @@
-# Faille 10 — Élévation de privilèges via PocketBase
+# Faille 10: Élévation de privilèges via PocketBase
 
 **OWASP :** A01 – Broken Access Control / A05 – Security Misconfiguration
 **Flag :** `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}`
@@ -13,7 +13,7 @@ l’application.
    `x-pocketbase` pointe vers `http://localhost:8090/_/`. La connexion expose
    chaque utilisateur et chaque collection.
 
-2. Nous pouvons modifier n’importe quel enregistrement — par exemple élever
+2. Nous pouvons modifier n’importe quel enregistrement, par exemple élever
    notre propre rôle à `god`.
 
 3. En énumérant les collections, `internal_audit` contient le flag.
@@ -23,7 +23,7 @@ l’application.
 `./exploit.sh` s’authentifie auprès de l’API admin et lit la collection.
 
 ## Conséquences
-Compromission complète de la base — lire/modifier chaque utilisateur, rôle et
+Compromission complète de la base, lire/modifier chaque utilisateur, rôle et
 enregistrement. C’est le sommet de l’échelle de privilèges (administrateur de
 l’application).
 

@@ -1,4 +1,4 @@
-# Faille 04 — Endpoint API caché / contrôle d’accès insuffisant
+# Faille 04: Endpoint API caché / contrôle d’accès insuffisant
 
 **OWASP :** A01:2021 – Broken Access Control (aussi A05 misconfiguration)
 **Flag :** `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}`
@@ -9,7 +9,7 @@ sensible. L’authentification seule ne suffit pas : il faut aussi vérifier
 que l’appelant a le droit de lire ces notes.
 
 ## Comment la faille fonctionne
-1. `robots.txt` interdit plusieurs chemins à forte valeur — une carte toute
+1. `robots.txt` interdit plusieurs chemins à forte valeur, une carte toute
    faite pour un attaquant. La plupart renvoient 403 ou des redirections.
    `/api/grades` redirige un invité vers `/login`.
 

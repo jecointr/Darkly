@@ -1,10 +1,10 @@
-# Faille 14 — Mots de passe faibles + indices MD5 exposés — *aucun flag*
+# Faille 14: Mots de passe faibles + indices MD5 exposés, aucun flag
 
 **OWASP :** A02:2021 – Cryptographic Failures / A07 – Auth Failures
 
 ## De quoi il s’agit
 Chaque utilisateur porte un `pw_hint` qui est le **MD5 non salé du mot de
-passe**, lisible via l’exposition IDOR/PocketBase — un oracle de mot de passe
+passe**, lisible via l’exposition IDOR/PocketBase, un oracle de mot de passe
 cassable hors ligne.
 
 ## Comment la faille fonctionne

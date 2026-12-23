@@ -1,4 +1,4 @@
-# Faille 06 — Local File Inclusion (traversée de répertoire)
+# Faille 06: Local File Inclusion (traversée de répertoire)
 
 **OWASP :** A01 – Broken Access Control / A05 – Security Misconfiguration
 **Flag :** `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}`
@@ -10,10 +10,10 @@ répertoire de base sûr, ce qui permet une traversée `../` vers des fichiers
 hors du dossier prévu.
 
 ## Comment la faille fonctionne
-1. `/project` sert `faq_darkly.pdf` via un paramètre `file` — le sink LFI
+1. `/project` sert `faq_darkly.pdf` via un paramètre `file`, le sink LFI
    classique.
 
-2. `/etc/passwd` renvoie 403 — certains chemins absolus sont bloqués.
+2. `/etc/passwd` renvoie 403, certains chemins absolus sont bloqués.
 
 3. `/backup` renvoie 403, mais les **en-têtes de réponse** divulguent la
    cible sensible et l’organisation des fichiers :

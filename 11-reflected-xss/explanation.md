@@ -1,4 +1,4 @@
-# Faille 11 — XSS réfléchi (newsletter) — *aucun flag*
+# Faille 11: XSS réfléchi (newsletter), aucun flag
 
 **OWASP :** A03:2021 – Injection (XSS)
 
@@ -11,7 +11,7 @@ lorsqu’elle ouvre un lien forgé.
 Le formulaire `/newsletter` fait un POST puis une redirection 302 vers
 `/newsletter?email=<saisie>&msg=subscribed`. La bannière « subscribed with: »
 rend `email` **sans échappement** (l’attribut `<input value>` est échappé, le
-`<div>` de la bannière ne l’est pas — les développeurs en discutent même dans
+`<div>` de la bannière ne l’est pas, les développeurs en discutent même dans
 un commentaire HTML).
 
 ```text

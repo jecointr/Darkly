@@ -1,4 +1,4 @@
-# Faille 12 — Redirection ouverte — *aucun flag*
+# Faille 12: Redirection ouverte, aucun flag
 
 **OWASP :** A01:2021 – Broken Access Control (redirection non validée)
 

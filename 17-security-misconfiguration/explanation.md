@@ -1,4 +1,4 @@
-# Faille 17 — Mauvaise configuration de sécurité — *aucun flag*
+# Faille 17: Mauvaise configuration de sécurité, aucun flag
 
 **OWASP :** A05:2021 – Security Misconfiguration
 
@@ -25,7 +25,7 @@ curl -s -D - -o /dev/null http://localhost:4942/backup
   # pas de HttpOnly, pas de Secure
   ```
 
-  `document.cookie` renvoie donc le JWT (prouvé dans la faille 11) —
+  `document.cookie` renvoie donc le JWT (prouvé dans la faille 11),
   n’importe quel XSS vole la session.
 - **UI admin PocketBase joignable** sur `:8090/_/` (+ identifiants fuités →
   faille 10).

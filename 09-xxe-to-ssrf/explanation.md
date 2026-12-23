@@ -1,4 +1,4 @@
-# Faille 09 — XXE → SSRF
+# Faille 09: XXE → SSRF
 
 **OWASP :** A05:2021 – Security Misconfiguration / A10 – SSRF
 **Flag :** `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}`
@@ -35,7 +35,7 @@ que `defusedxml` a été « disabled temporarily ».
 `./exploit.sh` uploade le XML forgé.
 
 ## Conséquences
-La requête la plus précieuse de l’audit — elle fuite le **secret de signature
+La requête la plus précieuse de l’audit, elle fuite le **secret de signature
 JWT** (exploité dans la faille 13) *et* les **identifiants admin PocketBase**
 (exploités dans la faille 10), ce qui fait s’effondrer la frontière de
 confiance externe/interne.

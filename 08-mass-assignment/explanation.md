@@ -1,4 +1,4 @@
-# Faille 08 — Mass Assignment
+# Faille 08: Mass Assignment
 
 **OWASP :** A08:2021 – Software & Data Integrity / A01 – Broken Access Control
 **Flag :** `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}`
@@ -6,11 +6,11 @@
 ## De quoi il s’agit
 Le framework lie les champs de la requête entrante **directement au modèle de
 données** sans liste d’autorisation, donc un client peut définir des champs
-que le développeur croyait internes — ici, le `role` qui contrôle le
+que le développeur croyait internes, ici, le `role` qui contrôle le
 privilège.
 
 ## Comment la faille fonctionne
-1. En tant qu’étudiant, les privilèges sont minimaux — l’objectif est de
+1. En tant qu’étudiant, les privilèges sont minimaux, l’objectif est de
    devenir staff du campus.
 
 2. Un indice dans `/staff` suggère `PATCH /api/profile`.
@@ -36,7 +36,7 @@ privilège.
 `./exploit.sh` envoie le PATCH, puis lit le flag sur `/staff/dashboard`.
 
 ## Conséquences
-Élévation de privilèges verticale en une seule requête — aucune interaction
+Élévation de privilèges verticale en une seule requête, aucune interaction
 admin, aucun autre bug requis.
 
 ## Comment cela aurait pu être évité (remédiation)

@@ -1,4 +1,4 @@
-# Faille 18 — Composants vulnérables et obsolètes — *aucun flag*
+# Faille 18: Composants vulnérables et obsolètes, aucun flag
 
 **OWASP :** A06:2021 – Vulnerable & Outdated Components
 

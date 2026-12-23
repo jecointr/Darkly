@@ -1,4 +1,4 @@
-# Faille 03 — Upload de fichier non restreint
+# Faille 03: Upload de fichier non restreint
 
 **OWASP :** A05:2021 – Security Misconfiguration
 **Flag :** `FLAG{unr3str1ct3d_upl0ad_g0_brrr}`

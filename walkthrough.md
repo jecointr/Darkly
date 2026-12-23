@@ -1,4 +1,4 @@
-# Darkly — Walkthrough
+# Darkly: Walkthrough
 
 This document follows the audit from the first unauthenticated visit through
 the recovered flags and the additional weaknesses found afterwards.
@@ -324,7 +324,7 @@ Flag: FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}
 
 ---
 
-# Bonus part — additional vulnerabilities (no flag required)
+# Bonus part: additional vulnerabilities (no flag required)
 
 ## Breach 11 -- Reflected XSS (Newsletter)
 
@@ -509,7 +509,7 @@ Login attempts are not throttled, and the telemetry route keeps nothing
 useful:
 
 ```bash
-# 6 wrong logins in a row — no lockout, no captcha, no throttling
+# 6 wrong logins in a row: no lockout, no captcha, no throttling
 for i in 1 2 3 4 5 6; do
   curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4942/login \
        -X POST --data-urlencode identity=jdoe --data-urlencode password=wrong$i
@@ -545,16 +545,16 @@ can be read.
 | [4](#breach-04----hidden-api-endpoint) | Hidden API (`/api/grades`) | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |
 | [5](#breach-05----stored-xss-cross-site-scripting) | Stored XSS (moderation bot) | `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}` |
 | [6](#breach-06----local-file-inclusion-lfi) | LFI / Path Traversal | `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}` |
-| [7](#breach-07----csrf-cross-site-request-forgery) | CSRF — no Origin/Referer validation (`/profile/me/settings`) | `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}` |
+| [7](#breach-07----csrf-cross-site-request-forgery) | CSRF, no Origin/Referer validation (`/profile/me/settings`) | `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}` |
 | [8](#breach-08----mass-assignment) | Mass Assignment (role → cadet) | `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}` |
 | [9](#breach-09----xxe-leading-to-ssrf) | XXE → SSRF (`/internal/config`) | `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}` |
 | [10](#breach-10----privilege-escalation-via-pocketbase) | Privilege Escalation via PocketBase | `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}` |
-| [11](#breach-11----reflected-xss-newsletter) | Reflected XSS (Newsletter) | — (no flag) |
-| [12](#breach-12----open-redirect) | Open Redirect | — (no flag) |
-| [13](#breach-13----weak--leaked-jwt-signing-secret--session-forgery) | Weak/leaked JWT secret → session forgery | — (no flag) |
-| [14](#breach-14----weak-passwords--exposed-md5-password-hints-cryptographic--auth-failure) | Weak passwords + exposed MD5 pw_hint | — (no flag) |
-| [15](#breach-15----pocketbase-filter-injection-nosql-style-injection) | PocketBase filter injection | — (no flag) |
-| [16](#breach-16----sensitive-data--schema-disclosure--bola) | Sensitive data / schema disclosure & BOLA | — (no flag) |
-| [17](#breach-17----security-misconfiguration-verbose-headers-non-httponly-cookie-exposed-admin-console) | Security misconfiguration (headers / cookie / admin console) | — (no flag) |
-| [18](#breach-18----vulnerable--outdated-components-owasp-a06) | Vulnerable & outdated components (A06 — defusedxml disabled) | — (no flag) |
-| [19](#breach-19----security-logging--monitoring-failures-owasp-a09) | Security logging & monitoring failures (A09 — fake telemetry, no rate-limit) | — (no flag) |
+| [11](#breach-11----reflected-xss-newsletter) | Reflected XSS (Newsletter) | no flag |
+| [12](#breach-12----open-redirect) | Open Redirect | no flag |
+| [13](#breach-13----weak--leaked-jwt-signing-secret--session-forgery) | Weak/leaked JWT secret → session forgery | no flag |
+| [14](#breach-14----weak-passwords--exposed-md5-password-hints-cryptographic--auth-failure) | Weak passwords + exposed MD5 pw_hint | no flag |
+| [15](#breach-15----pocketbase-filter-injection-nosql-style-injection) | PocketBase filter injection | no flag |
+| [16](#breach-16----sensitive-data--schema-disclosure--bola) | Sensitive data / schema disclosure & BOLA | no flag |
+| [17](#breach-17----security-misconfiguration-verbose-headers-non-httponly-cookie-exposed-admin-console) | Security misconfiguration (headers / cookie / admin console) | no flag |
+| [18](#breach-18----vulnerable--outdated-components-owasp-a06) | Vulnerable & outdated components (A06, defusedxml disabled) | no flag |
+| [19](#breach-19----security-logging--monitoring-failures-owasp-a09) | Security logging & monitoring failures (A09, fake telemetry, no rate-limit) | no flag |

@@ -1,9 +1,9 @@
-# Faille 19 — Défauts de journalisation et de supervision — *aucun flag*
+# Faille 19: Défauts de journalisation et de supervision, aucun flag
 
 **OWASP :** A09:2021 – Security Logging & Monitoring Failures
 
 ## De quoi il s’agit
-Aucune journalisation, alerte ou anti-automatisation significative — les
+Aucune journalisation, alerte ou anti-automatisation significative, les
 attaques tournent indéfiniment sans être détectées.
 
 ## Comment la faille fonctionne
@@ -11,8 +11,8 @@ attaques tournent indéfiniment sans être détectées.
 # 6 connexions erronées -> 302,302,302,302,302,302  (pas de lockout/captcha/throttle)
 # télémétrie : accepte n'importe quoi ; le journal de déploiement admet "it's just a console.log"
 ```
-Tout l’audit — guessing d’identifiants, forge de session, XSS contre le bot,
-dumps complets de la base — a tourné sans limitation et (de façon observable)
+Tout l’audit, guessing d’identifiants, forge de session, XSS contre le bot,
+dumps complets de la base, a tourné sans limitation et (de façon observable)
 sans alerte.
 
 ## Conséquences

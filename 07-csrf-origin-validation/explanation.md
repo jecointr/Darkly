@@ -1,4 +1,4 @@
-# Faille 07 — CSRF (pas de validation Origin/Referer côté serveur)
+# Faille 07: CSRF (pas de validation Origin/Referer côté serveur)
 
 **OWASP :** A01:2021 – Broken Access Control (CSRF)
 **Flag :** `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}`
@@ -8,7 +8,7 @@
 n’a aucune défense CSRF propre : pas de jeton CSRF dans le formulaire, et
 aucune vérification côté serveur de `Origin`/`Referer`. La **seule** chose
 entre un attaquant et cet endpoint est l’attribut `SameSite=Lax` du cookie de
-session — une mitigation navigateur côté client, au mieux, que le serveur
+session, une mitigation navigateur côté client, au mieux, que le serveur
 n’applique pas.
 
 ## Comment la faille fonctionne
@@ -23,7 +23,7 @@ n’applique pas.
 2. Le premier réflexe est le contournement classique de `SameSite=Lax` :
    transformer la requête qui modifie l’état en **GET** (Lax laisse encore
    passer le cookie lors d’une navigation GET cross-site de premier niveau).
-   Test de `GET /profile/me/settings?first_name=x&...` — impasse : en GET, la
+   Test de `GET /profile/me/settings?first_name=x&...`, impasse : en GET, la
    route ne fait qu’*afficher* la page, elle n’applique jamais la mise à jour.
 
 3. Retour à la base : le serveur vérifie-t-il seulement qui demande ? Une
@@ -41,15 +41,15 @@ n’applique pas.
 
    ![requête/réponse Origin forgé](Resources/csrf_origin2.png)
 
-   Cela a simplement fonctionné — `302`, et le flag est revenu dans la
+   Cela a simplement fonctionné, `302`, et le flag est revenu dans la
    redirection :
 
    ```text
    location: /profile/me/settings?csrf_flag=FLAG%7Bcsrf_4ny_0r1g1n_1s_w3lc0m3%7D
    ```
 
-4. **Réserve honnête, testée pour de vrai :** l’exploit classique — un
-   `<form method="POST">` cross-origin auto-soumis — a été lancé contre
+4. **Réserve honnête, testée pour de vrai :** l’exploit classique, un
+   `<form method="POST">` cross-origin auto-soumis, a été lancé contre
    l’application en live dans un vrai navigateur Chromium, avec le cookie de
    la victime déjà défini. Résultat : le navigateur a correctement retenu le
    cookie `SameSite=Lax` sur ce POST cross-site et la requête a été renvoyée
@@ -67,12 +67,12 @@ n’applique pas.
    </body></html>
    ```
 
-   Cela ne rend pas le finding faux — cela signifie que la vraie exposition
+   Cela ne rend pas le finding faux, cela signifie que la vraie exposition
    se trouve dans tout ce que `SameSite=Lax` ne couvre pas : un sous-domaine
    same-site contrôlé par l’attaquant, un navigateur ou une webview plus
    ancien/non conforme, un proxy/une extension qui rejoue des requêtes
    capturées, ou simplement un outil HTTP direct (exactement comme le flag
-   ci-dessus a été capturé). Le serveur lui-même ne vérifie jamais `Origin` —
+   ci-dessus a été capturé). Le serveur lui-même ne vérifie jamais `Origin`,
    c’est tout le sens du nom du flag : *n’importe quelle origine est la
    bienvenue*.
 
@@ -81,7 +81,7 @@ avec curl.
 
 ## Conséquences
 Les champs de profil de tout utilisateur authentifié peuvent être modifiés
-par une requête forgée qui ne provient jamais réellement de l’application —
+par une requête forgée qui ne provient jamais réellement de l’application,
 perte complète d’intégrité d’état pour cet endpoint, et démonstration
 classique qu’un seul attribut de cookie côté client portait 100 % de la
 protection CSRF de cette application.
@@ -91,7 +91,7 @@ protection CSRF de cette application.
   `Referer`) côté serveur à chaque requête qui modifie l’état, en rejetant
   tout ce qui ne correspond pas à l’origine propre de l’application.
 - Utiliser un **jeton CSRF synchronizer** (par session, imprévisible, vérifié
-  côté serveur) en plus de `SameSite` — défense en profondeur, pas un seul
+  côté serveur) en plus de `SameSite`, défense en profondeur, pas un seul
   contrôle.
 - Si les cookies doivent être lisibles cross-site pour une raison légitime,
   préférer `SameSite=Strict` quand c’est possible et restreindre étroitement

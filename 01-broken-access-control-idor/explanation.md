@@ -1,4 +1,4 @@
-# Faille 01 — IDOR
+# Faille 01: IDOR
 
 **OWASP :** A01:2021 – Broken Access Control
 **Flag :** `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}`
@@ -14,12 +14,12 @@ la demande*, sans vérifier que le demandeur est autorisé pour cet objet préci
 1. En tant qu’**invité** (sans connexion), le forum contient un post
    « scheduled maintenance » avec un lien **View profile**.
 
-2. Le suivre charge le profil d’un autre utilisateur — des données internes
+2. Le suivre charge le profil d’un autre utilisateur, des données internes
    exposées à un visiteur non authentifié. Le profil est adressé par un id
    opaque, donc n’importe quel id peut être substitué.
 
-3. Le profil porte même une note privée légendée *« Only visible to wil »* —
-   visible pour nous — et le flag.
+3. Le profil porte même une note privée légendée *« Only visible to wil »*,
+   visible pour nous, et le flag.
 
    ![flag](Resources/idor3.png)
 
@@ -33,7 +33,7 @@ maillon de la chaîne** : l’e-mail fuité alimente la prise de contrôle de
 compte des failles 02/03.
 
 ## Comment cela aurait pu être évité (remédiation)
-- Imposer l’autorisation **côté serveur, par objet, à chaque requête** —
+- Imposer l’autorisation **côté serveur, par objet, à chaque requête**,
   vérifier que le propriétaire de la session a le droit de lire *cet*
   enregistrement avant de le renvoyer.
 - Ne renvoyer que les champs auxquels l’appelant a droit (vue publique vs vue

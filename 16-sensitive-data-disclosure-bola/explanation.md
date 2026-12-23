@@ -1,4 +1,4 @@
-# Faille 16 — Divulgation de données sensibles / schéma et BOLA — *aucun flag*
+# Faille 16: Divulgation de données sensibles / schéma et BOLA, aucun flag
 
 **OWASP :** A01 – Broken Access Control (BOLA) / A05 – Misconfiguration
 
