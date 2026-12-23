@@ -1,4 +1,4 @@
-# Faille 03 — XSS stocké (contre le bot de modération)
+# Faille 05 — XSS stocké (contre le bot de modération)
 
 **OWASP :** A03:2021 – Injection (Cross-Site Scripting)
 **Flag :** `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}`

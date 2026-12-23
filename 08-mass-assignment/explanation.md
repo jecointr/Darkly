@@ -1,4 +1,4 @@
-# Faille 06 — Mass Assignment
+# Faille 08 — Mass Assignment
 
 **OWASP :** A08:2021 – Software & Data Integrity / A01 – Broken Access Control
 **Flag :** `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}`

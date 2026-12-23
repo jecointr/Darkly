@@ -13,12 +13,12 @@ curl -s -D - -o /dev/null http://localhost:4942/
 # x-pocketbase: http://localhost:8090        <- pointe vers le backend
 # x-42-internal: campus=paris                <- métadonnées internes
 curl -s -D - -o /dev/null http://localhost:4942/backup
-# x-backup-exclude: data/private_notes.txt   <- la cible LFI exacte (faille 09)
+# x-backup-exclude: data/private_notes.txt   <- la cible LFI exacte (faille 06)
 ```
 - **Le cookie de session n’est pas `HttpOnly`** → `document.cookie` renvoie
   le JWT (prouvé dans la faille 11) — n’importe quel XSS vole la session.
 - **UI admin PocketBase joignable** sur `:8090/_/` (+ identifiants fuités →
-  faille 08).
+  faille 10).
 
 ## Conséquences
 Fuite d’information qui raccourcit presque toutes les autres failles ; le

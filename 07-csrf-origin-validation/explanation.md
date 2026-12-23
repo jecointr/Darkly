@@ -1,4 +1,4 @@
-# Faille 10 — CSRF (pas de validation Origin/Referer côté serveur)
+# Faille 07 — CSRF (pas de validation Origin/Referer côté serveur)
 
 **OWASP :** A01:2021 – Broken Access Control (CSRF)
 **Flag :** `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}`

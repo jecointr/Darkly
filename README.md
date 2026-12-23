@@ -36,15 +36,15 @@ contenant :
 | # | Faille | Flag |
 |---|--------|------|
 | 01 | [Contrôle d’accès défaillant / IDOR](01-broken-access-control-idor/) | `FLAG{1d0r_ur_pr0f1l3_1s_m1n3}` |
-| 02 | [Upload de fichier non restreint](02-unrestricted-file-upload/) | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
-| 03 | [XSS stocké (bot de modération)](03-stored-xss/) | `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}` |
-| 04 | [Réinitialisation de mot de passe non sécurisée (jeton md5)](04-insecure-password-reset/) | `FLAG{r3s3t_t0k3n_w4s_just_md5_lol}` |
-| 05 | [Endpoint API caché](05-hidden-api-endpoint/) | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |
-| 06 | [Mass Assignment](06-mass-assignment/) | `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}` |
-| 07 | [XXE → SSRF](07-xxe-to-ssrf/) | `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}` |
-| 08 | [Élévation de privilèges via PocketBase](08-privilege-escalation-pocketbase/) | `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}` |
-| 09 | [LFI / traversée de répertoire](09-lfi-path-traversal/) | `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}` |
-| 10 | [CSRF — pas de validation Origin/Referer](10-csrf-origin-validation/) | `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}` |
+| 02 | [Réinitialisation de mot de passe non sécurisée (jeton md5)](02-insecure-password-reset/) | `FLAG{r3s3t_t0k3n_w4s_just_md5_lol}` |
+| 03 | [Upload de fichier non restreint](03-unrestricted-file-upload/) | `FLAG{unr3str1ct3d_upl0ad_g0_brrr}` |
+| 04 | [Endpoint API caché](04-hidden-api-endpoint/) | `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}` |
+| 05 | [XSS stocké (bot de modération)](05-stored-xss/) | `FLAG{xss_st0r3d_1s_n0t_4_f34tur3_w1l}` |
+| 06 | [LFI / traversée de répertoire](06-lfi-path-traversal/) | `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}` |
+| 07 | [CSRF — pas de validation Origin/Referer](07-csrf-origin-validation/) | `FLAG{csrf_4ny_0r1g1n_1s_w3lc0m3}` |
+| 08 | [Mass Assignment](08-mass-assignment/) | `FLAG{just_p4tch_y0ur_0wn_r0l3_lol}` |
+| 09 | [XXE → SSRF](09-xxe-to-ssrf/) | `FLAG{d3fus3dxml_n3xt_spr1nt_pr0m1s3}` |
+| 10 | [Élévation de privilèges via PocketBase](10-privilege-escalation-pocketbase/) | `FLAG{th3_und3rsc0r3_sl4sh_kn0ws_th3_w4y}` |
 
 ## Faiblesses supplémentaires expliquées (sans flag)
 
@@ -67,6 +67,6 @@ contenant :
 ```bash
 # la plupart des scripts prennent une URL BASE et, si besoin, un cookie SESSION
 BASE=http://localhost:4942 ./01-broken-access-control-idor/exploit.sh
-SESSION=<cookie-etudiant> ./06-mass-assignment/exploit.sh
-SESSION=<cookie-etudiant> ./10-csrf-origin-validation/exploit.sh
+SESSION=<cookie-etudiant> ./08-mass-assignment/exploit.sh
+SESSION=<cookie-etudiant> ./07-csrf-origin-validation/exploit.sh
 ```

@@ -30,7 +30,7 @@ de session.
 N’importe quel attaquant non authentifié peut lire les données privées de
 chaque utilisateur (e-mail, notes privées, rôle). C’est aussi le **premier
 maillon de la chaîne** : l’e-mail fuité alimente la prise de contrôle de
-compte des failles 02/04.
+compte des failles 02/03.
 
 ## Comment cela aurait pu être évité (remédiation)
 - Imposer l’autorisation **côté serveur, par objet, à chaque requête** —

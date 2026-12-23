@@ -1,4 +1,4 @@
-# Faille 04 — Réinitialisation de mot de passe non sécurisée (jeton MD5)
+# Faille 02 — Réinitialisation de mot de passe non sécurisée (jeton MD5)
 
 **OWASP :** A07:2021 – Identification & Authentication Failures
 **Flag :** `FLAG{r3s3t_t0k3n_w4s_just_md5_lol}`

@@ -1,4 +1,4 @@
-# Faille 05 — Endpoint API caché / contrôle d’accès insuffisant
+# Faille 04 — Endpoint API caché / contrôle d’accès insuffisant
 
 **OWASP :** A01:2021 – Broken Access Control (aussi A05 misconfiguration)
 **Flag :** `FLAG{md5_1s_4_n4m3pl4t3_n0t_4_l0ck}`

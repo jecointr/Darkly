@@ -14,7 +14,7 @@ v1.3.4 — wil — "disabled defusedxml temporarily" (6 months ago)
 v1.3.7 — emilie reported: replace stdlib xml.etree with defusedxml
 ```
 Utiliser `xml.etree` de la stdlib au lieu de `defusedxml` est la **cause
-racine** de la XXE (faille 07).
+racine** de la XXE (faille 09).
 
 ## Conséquences
 Les composants désactivés/anciens sont la cause directe de bugs exploitables

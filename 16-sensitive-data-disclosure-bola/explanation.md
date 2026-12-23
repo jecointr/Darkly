@@ -15,7 +15,7 @@ curl -s http://localhost:4942/api/docs-internal
 curl -s http://localhost:4942/api/users/<victim_id>   # private_note, pw_hint, recovery_code
 ```
 `/api/docs-internal` donne à un attaquant la liste des champs de mass
-assignment (faille 6) et le point d’injection des notes (faille 15).
+assignment (faille 08) et le point d’injection des notes (faille 15).
 
 ## Conséquences
 Une feuille de route pour toutes les autres attaques, plus la divulgation

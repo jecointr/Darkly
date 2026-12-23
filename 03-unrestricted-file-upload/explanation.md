@@ -1,4 +1,4 @@
-# Faille 02 — Upload de fichier non restreint → exécution de code
+# Faille 03 — Upload de fichier non restreint → exécution de code
 
 **OWASP :** A05:2021 – Security Misconfiguration / A03 (injection de code)
 **Flag :** `FLAG{unr3str1ct3d_upl0ad_g0_brrr}`
@@ -10,7 +10,7 @@ va l’**exécuter**. Cela transforme « stocker ce fichier » en « exécuter m
 code ».
 
 ## Comment la faille fonctionne
-1. On se connecte en `jdoe` avec la même technique de reset que la faille 04 :
+1. On se connecte en `jdoe` avec la même technique de reset que la faille 02 :
    le jeton est `md5(email)`, et l’e-mail est déjà public depuis la faille 01.
    Une fois cette session `jdoe` ouverte, la page de profil expose un
    **upload d’avatar** — c’est-à-dire un chemin d’écriture vers le système de

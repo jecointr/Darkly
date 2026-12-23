@@ -1,4 +1,4 @@
-# Faille 09 — Local File Inclusion (traversée de répertoire)
+# Faille 06 — Local File Inclusion (traversée de répertoire)
 
 **OWASP :** A01 – Broken Access Control / A05 – Security Misconfiguration
 **Flag :** `FLAG{d0t_d0t_sl4sh_4ll_th3_w4y_d0wn}`
